@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Труппа 5/6 - Проект «Аспирантура»</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Cormorant+Garamond:wght@600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Cormorant Garamond', serif;
+            background: #0a1810;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .poster-container {
+            width: 100%;
+            max-width: 1200px;
+            background: linear-gradient(135deg, #1a3a2e 0%, #2d5444 50%, #1a3a2e 100%);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+            position: relative;
+        }
+        
+        .poster-header {
+            background: linear-gradient(to bottom, rgba(10, 30, 20, 0.95), rgba(10, 30, 20, 0.7));
+            padding: 40px 60px;
+            text-align: center;
+            border-bottom: 3px solid #4a7c5d;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .troupe-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 160px;
+            font-weight: 900;
+            color: #2d5444;
+            text-shadow: 
+                2px 2px 0 #4a7c5d,
+                4px 4px 20px rgba(74, 124, 93, 0.5);
+            letter-spacing: 8px;
+            margin-bottom: 30px;
+            line-height: 1;
+            font-variant-numeric: lining-nums;
+        }
+        
+        .project-subtitle {
+            font-size: 24px;
+            color: #88b89d;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        
+        .participants-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2px;
+            background: #0a1810;
+            position: relative;
+        }
+        
+        .participant-card {
+            aspect-ratio: 3/4;
+            overflow: hidden;
+            position: relative;
+            background: #1a3a2e;
+            cursor: pointer;
+            transition: all 0.4s ease;
+        }
+        
+        .participant-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: linear-gradient(
+                135deg,
+                rgba(45, 84, 68, 0.6) 0%,
+                rgba(74, 124, 93, 0.4) 50%,
+                rgba(45, 84, 68, 0.6) 100%
+            );
+            mix-blend-mode: multiply;
+            z-index: 1;
+            transition: opacity 0.4s ease;
+        }
+        
+        .participant-card:hover::before {
+            opacity: 0.5;
+        }
+        
+        .participant-card:hover {
+            transform: scale(1.05);
+            z-index: 10;
+            box-shadow: 0 10px 40px rgba(74, 124, 93, 0.6);
+        }
+        
+        .participant-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: sepia(40%) hue-rotate(60deg) saturate(0.8) contrast(1.1);
+            transition: filter 0.4s ease;
+        }
+        
+        .participant-card:hover .participant-image {
+            filter: sepia(20%) hue-rotate(60deg) saturate(1) contrast(1.15);
+        }
+        
+        .participant-name {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(10, 24, 16, 0.95), transparent);
+            color: #b8d8c8;
+            text-align: center;
+            padding: 20px 10px;
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: 1px;
+            z-index: 2;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8);
+        }
+        
+        .poster-footer {
+            background: linear-gradient(to top, rgba(10, 30, 20, 0.95), rgba(10, 30, 20, 0.7));
+            padding: 30px 60px;
+            text-align: center;
+            border-top: 3px solid #4a7c5d;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .footer-text {
+            color: #88b89d;
+            font-size: 18px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+        
+        @media (max-width: 768px) {
+            .troupe-name {
+                font-size: 100px;
+                letter-spacing: 4px;
+                margin-bottom: 20px;
+            }
+            
+            .project-subtitle {
+                font-size: 18px;
+                letter-spacing: 3px;
+            }
+            
+            .poster-header, .poster-footer {
+                padding: 30px 20px;
+            }
+            
+            .participants-grid {
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            }
+            
+            .participant-name {
+                font-size: 14px;
+                padding: 15px 8px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="poster-container">
+        <div class="poster-header">
+            <h1 class="troupe-name">5/6</h1>
+            <p class="project-subtitle">Участники проекта «Аспирантура»</p>
+        </div>
+        
+        <div class="participants-grid">
+            <!-- 1. Константин Ширинский -->
+            <div class="participant-card">
+                <img src="YOUR_IMAGE_URL_1" alt="Константин Ширинский" class="participant-image">
+                <div class="participant-name">Константин Ширинский</div>
+            </div>
+            
+            <!-- 2. Ксения Коваленко -->
+            <div class="participant-card">
+                <img src="YOUR_IMAGE_URL_2" alt="Ксения Коваленко" class="participant-image">
+                <div class="participant-name">Ксения Коваленко</div>
+            </div>
+            
+            <!-- 3. Мария Аврамова -->
+            <div class="participant-card">
+                <img src="YOUR_IMAGE_URL_3" alt="Мария Аврамова" class="participant-image">
+                <div class="participant-name">Мария Аврамова</div>
+            </div>
+            
+            <!-- 4. Пётр Демченко -->
+            <div class="participant-card">
+                <img src="YOUR_IMAGE_URL_4" alt="Пётр Демченко" class="participant-image">
+                <div class="participant-name">Пётр Демченко</div>
+            </div>
+            
+            <!-- 5. Иван Мирко -->
+            <div class="participant-card">
+                <img src="YOUR_IMAGE_URL_5" alt="Иван Мирко" class="participant-image">
+                <div class="participant-name">Иван Мирко</div>
+            </div>
+            
+            <!-- 6. Иван Петросян -->
+            <div class="participant-card">
+                <img src="YOUR_IMAGE_URL_6" alt="Иван Петросян" class="participant-image">
+                <div class="participant-name">Иван Петросян</div>
+            </div>
+            
+            <!-- 7. Екатерина Серавкина -->
+            <div class="participant-card">
+                <img src="YOUR_IMAGE_URL_7" alt="Екатерина Серавкина" class="participant-image">
+                <div class="participant-name">Екатерина Серавкина</div>
+            </div>
+            
+            <!-- 8. Ольга Филипчик -->
+            <div class="participant-card">
+                <img src="YOUR_IMAGE_URL_8" alt="Ольга Филипчик" class="participant-image">
+                <div class="participant-name">Ольга Филипчик</div>
+            </div>
+            
+            <!-- 9. Артём Кучеренко -->
+            <div class="participant-card">
+                <img src="YOUR_IMAGE_URL_9" alt="Артём Кучеренко" class="participant-image">
+                <div class="participant-name">Артём Кучеренко</div>
+            </div>
+            
+            <!-- 10. Злата Тверезовская -->
+            <div class="participant-card">
+                <img src="YOUR_IMAGE_URL_10" alt="Злата Тверезовская" class="participant-image">
+                <div class="participant-name">Злата Тверезовская</div>
+            </div>
+            
+            <!-- 11. Иван Иванов -->
+            <div class="participant-card">
+                <img src="YOUR_IMAGE_URL_11" alt="Иван Иванов" class="participant-image">
+                <div class="participant-name">Иван Иванов</div>
+            </div>
+            
+            <!-- 12. Антон Сорокин -->
+            <div class="participant-card">
+                <img src="YOUR_IMAGE_URL_12" alt="Антон Сорокин" class="participant-image">
+                <div class="participant-name">Антон Сорокин</div>
+            </div>
+            
+            <!-- 13. Михаил Меркулов -->
+            <div class="participant-card">
+                <img src="YOUR_IMAGE_URL_13" alt="Михаил Меркулов" class="participant-image">
+                <div class="participant-name">Михаил Меркулов</div>
+            </div>
+        </div>
+        
+        <div class="poster-footer">
+            <p class="footer-text">Театральный сезон 2025-2026</p>
+        </div>
+    </div>
+</body>
+</html>
